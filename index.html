@@ -144,7 +144,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .sound-btn:hover{border-color:var(--gold-2);background:rgba(240,205,122,.12);color:#fff3d4}
 .sound-btn svg{width:20px;height:20px}
 .cover-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 10px;margin:auto 0}
-.cover-emblem{width:min(320px,72vw);margin:0 auto 2px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+.cover-emblem{width:min(290px,64vw);margin:0 auto 2px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
 .cover-emblem svg{display:block;width:100%;height:auto;overflow:visible}
 .logo{display:flex;flex-direction:column;align-items:center;line-height:.95;margin:0}
 .logo-word{
@@ -168,9 +168,28 @@ h1,h2,h3,p,dl,dd{margin:0}
 .best-line{margin-top:14px;font-size:14px;color:var(--text-2);min-height:20px}
 .best-line b{color:var(--gold-2)}
 .best-line.best-empty{color:var(--muted);font-style:italic}
-.cover-foot{padding-top:10px;text-align:center}
-.cover-foot .author{font:700 13.5px var(--f-b);letter-spacing:.06em;color:var(--text-2)}
-.cover-foot .author::before{content:'';display:block;width:64px;height:1px;margin:0 auto 9px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cover-foot{padding-top:8px;display:flex;justify-content:center}
+.victory-foot{padding-top:18px;padding-bottom:4px}
+.author-plate{
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;
+  padding:10px 48px 9px;text-align:center;max-width:100%;
+  border-top:1px solid rgba(217,164,65,.62);border-bottom:1px solid rgba(217,164,65,.62);
+  background:linear-gradient(90deg,rgba(217,164,65,0),rgba(217,164,65,.12) 18%,rgba(217,164,65,.12) 82%,rgba(217,164,65,0));
+}
+.author-plate::before,.author-plate::after{
+  content:'';position:absolute;top:-4.5px;width:8px;height:8px;background:var(--crimson-2);
+  transform:rotate(45deg);box-shadow:0 0 10px rgba(208,64,58,.75);
+}
+.author-plate::before{left:-1px}
+.author-plate::after{right:-1px}
+.author-kicker{font:700 10px/1.3 var(--f-b);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2)}
+.author-name{
+  font-family:var(--f-d);font-weight:400;font-size:clamp(24px,2.5vw,32px);line-height:1.08;letter-spacing:.02em;white-space:nowrap;
+  background:linear-gradient(180deg,#fff5da 0%,#f0cd7a 48%,#c28e32 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(34,14,6,.9));
+}
+.author-class{font:italic 500 13.5px/1.35 var(--f-b);letter-spacing:.04em;color:var(--text-2)}
 
 /* ---------- HUD ---------- */
 .game{max-width:1080px;margin:0 auto}
@@ -485,7 +504,15 @@ h1,h2,h3,p,dl,dd{margin:0}
 .facts p{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--text-2)}
 .facts p b{color:var(--text)}
 .disclaimer{font-style:italic;font-size:13.5px;color:var(--text-2);border-left:2px solid var(--gold);padding-left:10px;margin:12px 0 8px;opacity:.9}
-.modal-author{font:700 14px var(--f-b);color:var(--gold-2);margin:8px 0 16px}
+.modal-author{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;
+  margin:12px 0 14px;padding:8px 16px 7px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(217,164,65,0),rgba(217,164,65,.09) 20%,rgba(217,164,65,.09) 80%,rgba(217,164,65,0));
+}
+.modal-author .ma-kicker{font:700 9.5px/1.3 var(--f-b);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.modal-author b{font-family:var(--f-d);font-weight:400;font-size:22px;line-height:1.1;letter-spacing:.02em;color:#f6e3b4}
+.modal-author .ma-class{font:italic 500 12.5px/1.35 var(--f-b);color:var(--text-2)}
 .name-input{
   width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(240,205,122,.5);
   background:rgba(9,12,16,.8);color:var(--ivory);font:500 19px var(--f-b);padding:10px 14px;outline:none;margin-bottom:14px;
@@ -613,6 +640,12 @@ h1,h2,h3,p,dl,dd{margin:0}
   .scroll-orn{max-width:36px}
   .chron p{font-size:14.5px}
   .cover-main{padding-top:2px}
+  .cover-emblem{width:min(232px,58vw)}
+  .author-plate{padding:7px 30px 6px}
+  .author-kicker{font-size:9px;letter-spacing:.22em}
+  .author-name{font-size:clamp(22px,6.4vw,28px)}
+  .author-class{font-size:12.5px}
+  .slogan{margin-bottom:12px}
 }
 @media (max-width:380px){
   .hud-logo-text{font-size:13px}
@@ -1489,6 +1522,14 @@ h1,h2,h3,p,dl,dd{margin:0}
     return '<p class="best-line">Лучший результат: <b>' + esc(S.best.title) + '</b> · ' + S.best.shields + ' ' + shieldsWord(S.best.shields) + ' · ' + esc(S.best.name) + '</p>';
   }
 
+  function authorPlateHTML() {
+    return '<div class="author-plate">' +
+      '<span class="author-kicker">Автор проекта</span>' +
+      '<span class="author-name">Никита Пархутич</span>' +
+      '<span class="author-class">11 «Б» класс</span>' +
+      '</div>';
+  }
+
   function coverHTML() {
     var primary, secondary = '';
     if (S.battle) {
@@ -1512,7 +1553,7 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<button type="button" class="btn btn-ghost" data-act="rules">О битве и правилах</button></div>' +
       bestHTML() +
       '</div>' +
-      '<footer class="cover-foot"><p class="author">Проект: Никита Пархутич, 11 «Б»</p></footer>' +
+      '<footer class="cover-foot">' + authorPlateHTML() + '</footer>' +
       '</div>';
   }
 
@@ -1537,7 +1578,7 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<p><b>Итог.</b> Орден разбит: погибло более 200 рыцарей-«братьев», общие потери тевтонцев оценивают примерно в 8 тыс. человек. Победа остановила натиск ордена; по Торуньскому миру 1411 года территориальные потери ордена были невелики, но оправиться от разгрома он так и не смог. Об этой битве рассказывают «История Польши» Яна Длугоша, отец которого участвовал в сражении, и «Хроника Быховца».</p>' +
       '</div>' +
       '<p class="disclaimer">Стяги и гербы — художественная стилизация; реальная геральдика хоругвей 1410 года не сохранилась.</p>' +
-      '<p class="modal-author">Автор проекта: Никита Пархутич, 11 «Б» класс</p>' +
+      '<p class="modal-author"><span class="ma-kicker">Автор проекта</span><b>Никита Пархутич</b><span class="ma-class">11 «Б» класс</span></p>' +
       '<button type="button" class="btn btn-primary" data-act="modal-close">Понятно</button>' +
       '</div>';
   }
@@ -1801,6 +1842,7 @@ h1,h2,h3,p,dl,dd{margin:0}
       '<div class="used"><h3 class="used-title">Хоругви в деле</h3><ul class="used-list">' + usedHTML + '</ul></div>' +
       '</section>' +
       '</div>' +
+      '<footer class="cover-foot victory-foot">' + authorPlateHTML() + '</footer>' +
       '</div>';
   }
 
@@ -2137,8 +2179,8 @@ h1,h2,h3,p,dl,dd{margin:0}
 
     setFont(ctx, '400 19px "Alegreya Sans"', '#9a978e', 'center', 2);
     ctx.fillText('УЧЕБНЫЙ ПРОЕКТ ПО ИСТОРИИ БЕЛАРУСИ', 500, 1296);
-    setFont(ctx, '700 25px "Alegreya Sans"', '#f0cd7a', 'center', 1);
-    ctx.fillText('Проект: Никита Пархутич, 11 «Б»', 500, 1336);
+    setFont(ctx, '700 29px "Alegreya Sans"', '#f0cd7a', 'center', 1);
+    ctx.fillText('Автор проекта: Никита Пархутич, 11 «Б»', 500, 1336);
 
     /* печать */
     var sx = 848, sy = 1240, sr = 58;
